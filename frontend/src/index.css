@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-notion-bg-secondary text-notion-text;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 transform active:scale-95;
+  }
+  
+  .btn-primary {
+    @apply bg-notion-accent text-white hover:bg-notion-accent-hover focus:outline-none focus:ring-2 focus:ring-notion-accent focus:ring-offset-2 shadow-sm;
+  }
+  
+  .btn-secondary {
+    @apply bg-notion-bg-hover text-notion-text hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2;
+  }
+  
+  .btn-danger {
+    @apply bg-red-50 text-red-700 hover:bg-red-100 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  }
+  
+  .btn-success {
+    @apply bg-green-50 text-green-700 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2;
+  }
+  
+  /* Inputs */
+  .input {
+    @apply w-full px-4 py-2.5 border border-notion-border rounded-lg focus:outline-none focus:ring-2 focus:ring-notion-accent focus:border-transparent bg-notion-bg text-notion-text transition-all;
+  }
+  
+  .input:hover {
+    @apply border-gray-300;
+  }
+  
+  /* Cards - Notion inspired */
+  .card {
+    @apply bg-notion-bg rounded-lg border border-notion-border p-6 transition-all duration-200;
+  }
+  
+  .card-hover {
+    @apply hover:border-gray-300 hover:shadow-notion-card-hover cursor-pointer;
+  }
+  
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium;
+  }
+  
+  .badge-active {
+    @apply bg-green-50 text-green-700 border border-green-200;
+  }
+  
+  .badge-completed {
+    @apply bg-blue-50 text-blue-700 border border-blue-200;
+  }
+  
+  .badge-on-hold {
+    @apply bg-yellow-50 text-yellow-700 border border-yellow-200;
+  }
+  
+  .badge-todo {
+    @apply bg-gray-50 text-gray-600 border border-gray-200;
+  }
+  
+  .badge-in-progress {
+    @apply bg-purple-50 text-purple-700 border border-purple-200;
+  }
+  
+  .badge-done {
+    @apply bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+  
+  .badge-archived {
+    @apply bg-gray-50 text-gray-500 border border-gray-200;
+  }
+
+  /* Stats Card */
+  .stats-card {
+    @apply bg-gradient-to-br from-notion-bg to-notion-bg-hover rounded-xl border border-notion-border p-6 transition-all duration-300 hover:shadow-notion-hover hover:border-gray-300;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    @apply w-full bg-gray-100 rounded-full h-2 overflow-hidden;
+  }
+
+  .progress-bar-fill {
+    @apply bg-notion-accent h-2 rounded-full transition-all duration-500 ease-out;
+  }
+
+  /* Notion-like hover effects */
+  .notion-hover {
+    @apply transition-all duration-150 hover:bg-notion-bg-hover cursor-pointer rounded-md;
+  }
+
+  /* Icon buttons */
+  .icon-btn {
+    @apply p-2 rounded-md text-notion-text-secondary hover:bg-notion-bg-hover transition-colors duration-150 cursor-pointer;
+  }
+
+  /* Select */
+  select {
+    @apply px-3 py-2 border border-notion-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-notion-accent bg-notion-bg text-notion-text transition-all;
+  }
+
+  select:hover {
+    @apply border-gray-300;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-30 backdrop-blur-sm flex items-center justify-center z-50;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+}
+
+/* Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(to right, #f7f6f3 4%, #ececec 25%, #f7f6f3 36%);
+  background-size: 1000px 100%;
+}
